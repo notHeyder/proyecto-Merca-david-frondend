@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Arrendamientos — Mercado Público de David, Chiriquí</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMGEwYzEwIi8+CiAgPHBvbHlnb24gcG9pbnRzPSI4NCw1MCA2Nyw3OS40NCAzMyw3OS40NCAxNiw1MCAzMywyMC41NiA2NywyMC41NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2Q3Y2YwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Mercado<strong>David</strong></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#requisitos" class="nav-link">Requisitos</a></li>
+      <li><a href="#locales" class="nav-link">Locales</a></li>
+      <li><a href="#solicitud" class="nav-link">Solicitar</a></li>
+      <li><a href="#seguimiento" class="nav-link">Seguimiento</a></li>
+      <li><a href="#noticias" class="nav-link">Noticias</a></li>
+      <li><a href="#admin" class="nav-link nav-link--admin">Panel Admin</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollToSection('solicitud')">Iniciar Solicitud</button>
+    <button class="nav-burger" id="navBurger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#requisitos" class="nav-mobile-link" onclick="closeMobileNav()">Requisitos</a>
+    <a href="#locales" class="nav-mobile-link" onclick="closeMobileNav()">Locales</a>
+    <a href="#solicitud" class="nav-mobile-link" onclick="closeMobileNav()">Solicitar</a>
+    <a href="#seguimiento" class="nav-mobile-link" onclick="closeMobileNav()">Seguimiento</a>
+    <a href="#noticias" class="nav-mobile-link" onclick="closeMobileNav()">Noticias</a>
+    <a href="#admin" class="nav-mobile-link" onclick="closeMobileNav()">Panel Admin</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     1. INICIO — HERO
+═══════════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-parallax" id="heroParallax"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">Municipio de David · Chiriquí · Panamá</div>
+    <h1 class="hero-title reveal">
+      Mercado Público<br>
+      <em>a tu alcance.</em>
+    </h1>
+    <p class="hero-subtitle reveal">
+      Consulta requisitos, solicita tu arrendamiento y da seguimiento a tu trámite,
+      desde donde estés, sin filas.
+    </p>
+    <div class="hero-actions reveal">
+      <button class="btn-primary" onclick="scrollToSection('solicitud')">
+        <span>Solicitar Arrendamiento</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="scrollToSection('seguimiento')">Consultar Estado</button>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <span class="stat-number" id="stat_locales_totales" data-target="240">0</span>
+        <span class="stat-label">Locales Totales</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number" id="stat_locales_disponibles" data-target="38">0</span>
+        <span class="stat-label">Disponibles</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number" id="stat_solicitantes_atendidos" data-target="1200">0</span>
+        <span class="stat-label">Solicitantes Atendidos</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>Explorar</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     2. REQUISITOS
+═══════════════════════════════════════════════ -->
+<section class="section" id="requisitos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Proceso</span>
+      <h2 class="section-title">Requisitos para<br>Arrendamiento</h2>
+      <p class="section-desc">Documentos y condiciones necesarias para solicitar un local en el Mercado Público de David.</p>
+    </div>
+
+    <div class="reqs-grid">
+      <div class="req-card reveal glass">
+        <div class="req-icon">📋</div>
+        <h3>Documentos Personales</h3>
+        <ul class="req-list">
+          <li>Copia de cédula de identidad vigente</li>
+          <li>Certificado de antecedentes penales (reciente)</li>
+          <li>Dos fotos tamaño carnet</li>
+          <li>Comprobante de domicilio actualizado</li>
+        </ul>
+      </div>
+      <div class="req-card reveal glass">
+        <div class="req-icon">🏢</div>
+        <h3>Documentos Comerciales</h3>
+        <ul class="req-list">
+          <li>Aviso de operación o permiso de actividad económica</li>
+          <li>Registro en la Caja de Seguro Social (CSS)</li>
+          <li>Paz y salvo municipal vigente</li>
+          <li>Plan de negocio (mínimo 2 páginas)</li>
+        </ul>
+      </div>
+      <div class="req-card reveal glass">
+        <div class="req-icon">💰</div>
+        <h3>Requisitos Económicos</h3>
+        <ul class="req-list">
+          <li>Depósito de garantía equivalente a 2 meses de arrendamiento</li>
+          <li>Estado de cuenta bancaria (últimos 3 meses)</li>
+          <li>Declaración de renta del año anterior</li>
+          <li>Carta de referencia comercial o bancaria</li>
+        </ul>
+      </div>
+      <div class="req-card reveal glass">
+        <div class="req-icon">📝</div>
+        <h3>Condiciones Generales</h3>
+        <ul class="req-list">
+          <li>Ser mayor de 18 años y ciudadano panameño</li>
+          <li>No tener deudas pendientes con el municipio</li>
+          <li>El local debe usarse exclusivamente para el giro aprobado</li>
+          <li>Cumplir normas sanitarias y de seguridad</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section reveal">
+      <h3 class="faq-title">Preguntas Frecuentes</h3>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Cuánto tiempo tarda el proceso de aprobación?
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">El proceso estándar toma entre 15 y 30 días hábiles desde la recepción de la solicitud completa con todos sus documentos.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Puedo solicitar un local si soy extranjero residente?
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">Sí, siempre que cuente con permiso de residencia permanente vigente y cédula de identidad para extranjeros emitida por el Tribunal Electoral.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Puedo solicitar más de un local?
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">Cada ciudadano puede solicitar hasta dos locales simultáneamente, siempre que no existan deudas previas con el Municipio.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Qué pasa si mi solicitud es rechazada?
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">Recibirá una notificación con el motivo del rechazo. Puede subsanar las observaciones y volver a presentar su solicitud dentro de los 30 días siguientes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            ¿Cómo se determina el monto del arrendamiento?
+            <span class="faq-arrow">›</span>
+          </button>
+          <div class="faq-a">El monto se calcula según la zona, área en metros cuadrados y categoría del local. Podrá ver el precio estimado en la sección de Locales Disponibles.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     3. LOCALES DISPONIBLES
+═══════════════════════════════════════════════ -->
+<section class="section section--dark" id="locales">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Disponibilidad</span>
+      <h2 class="section-title">Locales Disponibles</h2>
+      <p class="section-desc">Explora los espacios comerciales actualmente disponibles para arrendamiento.</p>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all" onclick="filterLocales('all', this)">Todos</button>
+      <button class="filter-btn" data-filter="alimentos" onclick="filterLocales('alimentos', this)">Alimentos</button>
+      <button class="filter-btn" data-filter="ropa" onclick="filterLocales('ropa', this)">Ropa y Calzado</button>
+      <button class="filter-btn" data-filter="servicios" onclick="filterLocales('servicios', this)">Servicios</button>
+      <button class="filter-btn" data-filter="artesania" onclick="filterLocales('artesania', this)">Artesanía</button>
+      <button class="filter-btn" data-filter="otros" onclick="filterLocales('otros', this)">Otros</button>
+    </div>
+
+    <div class="locales-grid" id="localesGrid">
+      <!-- Cards generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     4. FORMULARIO DE POSTULACIÓN
+═══════════════════════════════════════════════ -->
+<section class="section" id="solicitud">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Trámite en línea</span>
+      <h2 class="section-title">Solicitar Arrendamiento</h2>
+      <p class="section-desc">Complete el formulario en tres pasos. Al finalizar recibirá un número de trámite para dar seguimiento.</p>
+    </div>
+
+    <div class="form-wrapper reveal glass">
+      <!-- Step Indicators -->
+      <div class="step-indicators">
+        <div class="step-indicator active" data-step="1">
+          <div class="step-dot"><span>1</span></div>
+          <div class="step-label">Datos Personales</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="2">
+          <div class="step-dot"><span>2</span></div>
+          <div class="step-label">Actividad Comercial</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-indicator" data-step="3">
+          <div class="step-dot"><span>3</span></div>
+          <div class="step-label">Documentos</div>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="form-step active" id="step1">
+        <h3 class="form-step-title">Datos Personales</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nombre completo *</label>
+            <input type="text" class="form-input" id="f_nombre" placeholder="Ej. María González Rodríguez" oninput="validateField(this)">
+            <span class="form-error" id="err_nombre"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Número de cédula *</label>
+            <input type="text" class="form-input" id="f_cedula" placeholder="8-123-4567" oninput="validateCedula(this)">
+            <span class="form-error" id="err_cedula"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo electrónico *</label>
+            <input type="email" class="form-input" id="f_email" placeholder="correo@ejemplo.com" oninput="validateEmail(this)">
+            <span class="form-error" id="err_email"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono celular *</label>
+            <input type="tel" class="form-input" id="f_telefono" placeholder="6000-0000" oninput="validateField(this)">
+            <span class="form-error" id="err_telefono"></span>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Dirección de residencia *</label>
+            <input type="text" class="form-input" id="f_direccion" placeholder="Corregimiento, distrito, provincia" oninput="validateField(this)">
+            <span class="form-error" id="err_direccion"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fecha de nacimiento *</label>
+            <input type="date" class="form-input" id="f_nacimiento" oninput="validateField(this)">
+            <span class="form-error" id="err_nacimiento"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Género</label>
+            <select class="form-input" id="f_genero">
+              <option value="">Seleccionar...</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+              <option>Prefiero no indicar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button class="btn-primary" onclick="goToStep(2)">Continuar <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step" id="step2">
+        <h3 class="form-step-title">Actividad Comercial</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Tipo de actividad *</label>
+            <select class="form-input" id="f_actividad" onchange="validateField(this)">
+              <option value="">Seleccionar...</option>
+              <option>Venta de alimentos</option>
+              <option>Ropa y calzado</option>
+              <option>Artesanía y souvenirs</option>
+              <option>Servicios de belleza</option>
+              <option>Electrónica y accesorios</option>
+              <option>Flores y plantas</option>
+              <option>Granos y abarrotes</option>
+              <option>Otro</option>
+            </select>
+            <span class="form-error" id="err_actividad"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Número de local preferido</label>
+            <select class="form-input" id="f_local">
+              <option value="">Cualquier disponible</option>
+              <option>Local A-12 — Zona Alimentos</option>
+              <option>Local B-05 — Zona Ropa</option>
+              <option>Local C-22 — Zona Mixta</option>
+              <option>Local D-08 — Zona Servicios</option>
+              <option>Local E-17 — Zona Artesanía</option>
+            </select>
+          </div>
+          <div class="form-group form-group--full">
+            <label class="form-label">Descripción del negocio *</label>
+            <textarea class="form-input form-textarea" id="f_descripcion" placeholder="Describa brevemente los productos o servicios que ofrecerá (mínimo 50 caracteres)..." oninput="validateTextarea(this)"></textarea>
+            <span class="form-error" id="err_descripcion"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Experiencia previa en comercio</label>
+            <select class="form-input" id="f_experiencia">
+              <option value="">Seleccionar...</option>
+              <option>Sin experiencia previa</option>
+              <option>1–2 años</option>
+              <option>3–5 años</option>
+              <option>Más de 5 años</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Número de empleados previstos</label>
+            <select class="form-input" id="f_empleados">
+              <option>Solo yo</option>
+              <option>1–2 empleados</option>
+              <option>3–5 empleados</option>
+              <option>Más de 5</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-ghost" onclick="goToStep(1)">← Atrás</button>
+          <button class="btn-primary" onclick="goToStep(3)">Continuar <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step" id="step3">
+        <h3 class="form-step-title">Documentos Requeridos</h3>
+        <p class="form-note">Cargue los documentos en formato PDF, JPG o PNG (máximo 5 MB cada uno).</p>
+        <div class="upload-grid">
+          <div class="upload-area" onclick="triggerUpload('upload_cedula')" id="area_cedula">
+            <input type="file" id="upload_cedula" accept=".pdf,.jpg,.png" style="display:none" onchange="handleUpload(this,'area_cedula','icon_cedula','name_cedula')">
+            <div class="upload-icon" id="icon_cedula">📄</div>
+            <div class="upload-label">Copia de Cédula</div>
+            <div class="upload-sub" id="name_cedula">Haga clic para seleccionar</div>
+          </div>
+          <div class="upload-area" onclick="triggerUpload('upload_antecedentes')" id="area_antecedentes">
+            <input type="file" id="upload_antecedentes" accept=".pdf,.jpg,.png" style="display:none" onchange="handleUpload(this,'area_antecedentes','icon_antecedentes','name_antecedentes')">
+            <div class="upload-icon" id="icon_antecedentes">📋</div>
+            <div class="upload-label">Antecedentes Penales</div>
+            <div class="upload-sub" id="name_antecedentes">Haga clic para seleccionar</div>
+          </div>
+          <div class="upload-area" onclick="triggerUpload('upload_paz')" id="area_paz">
+            <input type="file" id="upload_paz" accept=".pdf,.jpg,.png" style="display:none" onchange="handleUpload(this,'area_paz','icon_paz','name_paz')">
+            <div class="upload-icon" id="icon_paz">✅</div>
+            <div class="upload-label">Paz y Salvo Municipal</div>
+            <div class="upload-sub" id="name_paz">Haga clic para seleccionar</div>
+          </div>
+          <div class="upload-area" onclick="triggerUpload('upload_plan')" id="area_plan">
+            <input type="file" id="upload_plan" accept=".pdf,.jpg,.png" style="display:none" onchange="handleUpload(this,'area_plan','icon_plan','name_plan')">
+            <div class="upload-icon" id="icon_plan">📊</div>
+            <div class="upload-label">Plan de Negocio</div>
+            <div class="upload-sub" id="name_plan">Haga clic para seleccionar</div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:1.5rem">
+          <label class="form-label">Comentarios adicionales</label>
+          <textarea class="form-input form-textarea" id="f_comentarios" placeholder="Cualquier información adicional relevante para su solicitud..." style="height:90px"></textarea>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="f_terminos" class="check-input">
+          <label for="f_terminos" class="check-label">Acepto los <a href="#" class="text-link">términos y condiciones</a> y confirmo que la información proporcionada es verídica.</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn-ghost" onclick="goToStep(2)">← Atrás</button>
+          <button class="btn-primary" onclick="submitForm()">
+            <span id="submitBtnText">Enviar Solicitud</span>
+            <div class="btn-spinner" id="btnSpinner" style="display:none"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="form-step" id="stepSuccess" style="text-align:center; padding: 3rem 1rem;">
+        <div class="success-icon">✓</div>
+        <h3 style="font-size:1.6rem; margin:.75rem 0 .5rem">¡Solicitud Enviada!</h3>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem">Su trámite ha sido registrado exitosamente. Guarde su número de referencia:</p>
+        <div class="tramite-badge" id="tramiteNumero">MPD-2024-0000</div>
+        <p style="color:var(--text-secondary); margin:1.25rem 0 2rem; font-size:.9rem">Recibirá actualizaciones en su correo electrónico. Puede usar este número en la sección de Seguimiento.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+          <button class="btn-primary" onclick="scrollToSection('seguimiento')">Ver Estado del Trámite</button>
+          <button class="btn-ghost" onclick="resetForm()">Nueva Solicitud</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     5. SEGUIMIENTO
+═══════════════════════════════════════════════ -->
+<section class="section section--tinted" id="seguimiento">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Transparencia</span>
+      <h2 class="section-title">Estado del Trámite</h2>
+      <p class="section-desc">Ingrese su número de trámite y cédula para conocer el estado de su solicitud.</p>
+    </div>
+
+    <div class="tracking-wrapper reveal glass">
+      <div class="tracking-form">
+        <div class="form-group">
+          <label class="form-label">Número de Trámite</label>
+          <input type="text" class="form-input" id="t_tramite" placeholder="MPD-2024-XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Número de Cédula</label>
+          <input type="text" class="form-input" id="t_cedula" placeholder="8-123-4567">
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:.5rem" onclick="buscarTramite()">
+          <span>Consultar Estado</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="tracking-result" id="trackingResult" style="display:none">
+        <div class="tracking-header">
+          <div>
+            <div class="tracking-tramite" id="tr_numero"></div>
+            <div class="tracking-name" id="tr_nombre"></div>
+          </div>
+          <div class="tracking-status-badge" id="tr_badge"></div>
+        </div>
+        <div class="tracking-timeline" id="tr_timeline"></div>
+        <div class="tracking-detail">
+          <div class="tracking-detail-item"><span>Local Solicitado</span><strong id="tr_local"></strong></div>
+          <div class="tracking-detail-item"><span>Fecha de Ingreso</span><strong id="tr_fecha"></strong></div>
+          <div class="tracking-detail-item"><span>Funcionario Asignado</span><strong id="tr_func"></strong></div>
+          <div class="tracking-detail-item"><span>Próxima Acción</span><strong id="tr_prox"></strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     6. NOTICIAS
+═══════════════════════════════════════════════ -->
+<section class="section" id="noticias">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Actualidad</span>
+      <h2 class="section-title">Noticias y Eventos</h2>
+      <p class="section-desc">Comunicados, actividades y anuncios importantes del Mercado Público de David.</p>
+    </div>
+
+    <div class="news-tabs reveal">
+      <button class="news-tab active" onclick="filterNews('all', this)">Todos</button>
+      <button class="news-tab" onclick="filterNews('noticia', this)">Noticias</button>
+      <button class="news-tab" onclick="filterNews('evento', this)">Eventos</button>
+      <button class="news-tab" onclick="filterNews('comunicado', this)">Comunicados</button>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     7. PANEL ADMINISTRATIVO
+═══════════════════════════════════════════════ -->
+<section class="section section--dark admin-section" id="admin">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag" style="background:rgba(255,165,0,.15);color:#ffb347">Acceso Restringido</span>
+      <h2 class="section-title" style="color:#fff">Panel Administrativo</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,.6)">Gestión interna de solicitudes, locales, noticias y requisitos.</p>
+    </div>
+
+    <div class="admin-login reveal glass" id="adminLogin">
+      <div class="admin-login-icon">🔐</div>
+      <h3 style="margin:0 0 .5rem;color:#fff">Acceso Administrativo</h3>
+      <p style="color:rgba(255,255,255,.5);margin-bottom:1.5rem;font-size:.9rem">Solo para funcionarios autorizados del Municipio de David.</p>
+      <div class="form-group">
+        <input type="text" class="form-input form-input--dark" id="admin_user" placeholder="Usuario">
+      </div>
+      <div class="form-group" style="margin-top:.75rem">
+        <input type="password" class="form-input form-input--dark" id="admin_pass" placeholder="Contraseña">
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:1rem" onclick="adminLogin()">Ingresar al Panel</button>
+    </div>
+
+    <div class="admin-panel" id="adminPanel" style="display:none">
+      <div class="admin-nav">
+        <button class="admin-nav-btn active" onclick="switchAdminTab('solicitudes', this)">📁 Solicitudes</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('locales', this)">🏪 Locales</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('noticias', this)">📰 Noticias</button>
+        <button class="admin-nav-btn" onclick="switchAdminTab('requisitos', this)">📋 Requisitos</button>
+        <button class="admin-nav-btn" onclick="adminLogout()" style="margin-left:auto;color:#ff6b6b">Salir</button>
+      </div>
+
+      <!-- Tab: Solicitudes -->
+      <div class="admin-tab active" id="tab_solicitudes">
+        <div class="admin-header-row">
+          <h3 class="admin-tab-title">Gestión de Solicitudes</h3>
+          <div class="admin-search">
+            <input type="text" class="form-input form-input--dark" placeholder="Buscar por cédula o trámite..." id="adminSearchInput" oninput="filterAdminTable()">
+          </div>
+        </div>
+        <div class="admin-stats-row">
+          <div class="admin-stat glass">
+            <span class="admin-stat-num" id="stat_pendientes">0</span>
+            <span class="admin-stat-label">Pendientes</span>
+          </div>
+          <div class="admin-stat glass">
+            <span class="admin-stat-num" id="stat_revision">0</span>
+            <span class="admin-stat-label">En Revisión</span>
+          </div>
+          <div class="admin-stat glass">
+            <span class="admin-stat-num" id="stat_aprobadas">0</span>
+            <span class="admin-stat-label">Aprobadas</span>
+          </div>
+          <div class="admin-stat glass">
+            <span class="admin-stat-num" id="stat_rechazadas">0</span>
+            <span class="admin-stat-label">Rechazadas</span>
+          </div>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table" id="adminTable">
+            <thead>
+              <tr>
+                <th>Trámite</th>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Local</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Locales -->
+      <div class="admin-tab" id="tab_locales">
+        <div class="admin-header-row">
+          <h3 class="admin-tab-title">Gestión de Locales</h3>
+          <button class="btn-primary btn--sm" onclick="openLocalModal()">+ Agregar Local</button>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Código</th><th>Zona</th><th>Área m²</th><th>Precio/mes</th><th>Estado</th><th>Arrendatario</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="localesAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Noticias Admin -->
+      <div class="admin-tab" id="tab_noticias">
+        <div class="admin-header-row">
+          <h3 class="admin-tab-title">Gestión de Noticias</h3>
+          <button class="btn-primary btn--sm" onclick="openNewsModal()">+ Nueva Publicación</button>
+        </div>
+        <div class="news-admin-grid" id="newsAdminGrid"></div>
+      </div>
+
+      <!-- Tab: Requisitos Admin -->
+      <div class="admin-tab" id="tab_requisitos">
+        <h3 class="admin-tab-title">Gestión de Requisitos</h3>
+        <div class="req-admin-list" id="reqAdminList">
+          <p style="color:rgba(255,255,255,.5)">Módulo de edición de requisitos disponible en versión completa del sistema.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Mercado<strong>David</strong></span>
+        <p>Municipio de David, Chiriquí, Panamá.<br>Transformando la gestión pública con tecnología.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Trámites</h4>
+        <a href="#requisitos">Requisitos</a>
+        <a href="#locales">Locales Disponibles</a>
+        <a href="#solicitud">Solicitar Arrendamiento</a>
+        <a href="#seguimiento">Consultar Estado</a>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <a href="#noticias">Noticias y Eventos</a>
+        <a href="#">Reglamento Interno</a>
+        <a href="#">Tarifas y Precios</a>
+        <a href="#">Política de Privacidad</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📍 Av. Belisario Porras, David, Chiriquí</p>
+        <p>📞 (507) 774-0000</p>
+        <p>✉️ mercado@municipiodavid.gob.pa</p>
+        <p>🕐 Lun–Vie: 8:00 AM – 4:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Municipio de David, Chiriquí. Todos los derechos reservados.</p>
+      <p>Portal oficial del Mercado Público de David</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL para locales y noticias admin -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal glass" onclick="event.stopPropagation()" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
